@@ -1,5 +1,4 @@
-import { useAuth } from "./AuthContext";
-
+import { AuthProvider, useAuth } from "./AuthContext";
 import Entrance from "./Entrance";
 import Tablet from "./Tablet";
 import Tunnel from "./Tunnel";
@@ -9,5 +8,6 @@ export default function App() {
 
   if (location === "GATE") return <Entrance />;
   if (location === "TABLET") return <Tablet />;
+  if (location === "TUNNEL") return <Tunnel />;
   return <Tunnel />;
 }
