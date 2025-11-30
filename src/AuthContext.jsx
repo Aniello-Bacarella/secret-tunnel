@@ -25,23 +25,23 @@ export function AuthProvider({ children }) {
     }
   };
   // TODO: authenticate
-const authenticate = async () => {
-  if (!token) throw new Error('No token available');
-  
-  try{
-    const response = await fetch(`${API}/authenticate`, {
-      method: 'GET'
-      headers: { Authorization: `Bearer ${token}`},
-    });
-    if (!response.ok) throw new Error('Authentication failed');
-    const data = await response.json(); 
-    console.log(data.message);
-    setLocation('TUNNEL');
-  } catch (err) {
-    console.error('Authentication error:', err);
-    throw err;
-  }
-};
+  const authenticate = async () => {
+    if (!token) throw new Error("No token available");
+
+    try {
+      const response = await fetch(`${API}/authenticate`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error("Authentication failed");
+      const data = await response.json();
+      console.log(data.message);
+      setLocation("TUNNEL");
+    } catch (err) {
+      console.error("Authentication error:", err);
+      throw err;
+    }
+  };
   const value = { location, signup, authenticate };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
