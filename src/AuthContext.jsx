@@ -9,7 +9,15 @@ export function AuthProvider({ children }) {
   const [location, setLocation] = useState("GATE");
 
   // TODO: signup
-
+const signup = async (username) => {
+  try {
+    const response = await fetch(`${API}/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json'},
+      body: JSON.stringify({username}),
+    });
+  }
+}
   // TODO: authenticate
 
   const value = { location };
